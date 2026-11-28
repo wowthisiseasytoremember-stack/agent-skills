@@ -1,11 +1,15 @@
 # Bespoke design execution playbook
 
+**Authored design, professional execution, and minimal maintenance — in that order of creative preference, with correctness and accessibility as non-negotiable foundations.**
+
+**Menu, not mandate.** Tiers rank effort and impact, not obligation. Apply techniques only where the audit or verified project requirements identify a real need. Never treat Tier 1 as a redesign mandate.
+
 Companion to SKILL.md. Use for creating or refining a website; do not treat as a mandatory audit checklist. Integrates the third-party professional-make and solo-operator addenda, selectively. The parent skill and actual project constraints govern.
 
 ## Finish line and decision filter
 An 8/10 bespoke website is preferable to a 10/10 template, but originality never excuses broken fundamentals. Every important visible surface should feel decided: coherent alignment, pacing, type, imagery, voice, states and meaningful identity. Quiet design is valid. The logo-swap test should fail for meaningful reasons. Visitors can accomplish the site's core tasks; the owner is not burdened with avoidable maintenance.
 
-Rank changes by expected visitor/identity benefit per effort, risk, reversibility, dependencies, maintenance and evidence. First verify what already exists. A working technique earns no duplicate implementation. A missing optional technique is not a defect. Prioritize required correctness/accessibility and broken core tasks over aesthetic ROI. When information is missing, proceed with independent authorized work. Do not force a new project architecture or approval process. Preserve unique assets and respect release gates.
+The tiers classify available techniques; the audit ranks this project's findings. The punch list is their intersection, ordered by the audit's ranking, not the tier numbering. Rank changes by expected visitor/identity benefit per effort, risk, reversibility, dependencies, maintenance and evidence. First verify what already exists. A working technique earns no duplicate implementation. A missing optional technique is not a defect. Prioritize required correctness/accessibility and broken core tasks over aesthetic ROI. When information is missing, proceed with independent authorized work. Do not force a new project architecture or approval process. Preserve unique assets and respect release gates.
 
 ## Tier 1 — high-leverage defaults (existing or new site)
 Apply the outcome when relevant; implement only what is missing or materially weak. Tier 1 is not ten mandatory new work packages.
@@ -28,7 +32,7 @@ Apply when the problem and expected value warrant it; move to Tier 1 when an exp
 - Responsive image optimization: use a sensible width ladder based on source dimensions, actual slot sizes and DPR; srcset/sizes for resolution and picture for differing crops or formats. Choose WebP/AVIF/other formats based on compatibility and quality-per-byte; don't require both or upscale. Reserve intrinsic dimensions/aspect ratio; lazy-load below-fold as appropriate, not the LCP image. Preload only measured or clearly justified critical assets; avoid competing downloads. Crop ratios by role are defaults, never mandatory; separate mobile crop if the same focal point fails.
 - Motion: choose coherent easing and durations and purposeful feedback, optionally one signature transition. Reduced motion is a baseline. No signature animation requirement. Use CSS/token system already present.
 - Native-resolution optical pass: numbered callouts for significant defects; inspect line shapes, hanging punctuation, underlines, stroke/spacing and optical alignment. Keep evidence proportional to change.
-- Discovery: local schema (truthful), canonical/indexability, sitemap/robots as appropriate, search listing consistency and Search Console checks where accessible. For a site with search discovery as core goal, this is Tier 1; not an aesthetic extra. No ranking promise or duplicate city pages.
+- Discovery: follow [SKILL.md — Separate technical QA](SKILL.md#separate-technical-qa) for local storefront checks; for a site with search discovery as a core goal, that outcome is Tier 1. Check Search Console where accessible. No ranking promise or duplicate city pages.
 - Ancillary identity: purpose-made social preview (1200x630 conventional), favicon, theme color, touch/maskable icons where appropriate, branded print stylesheet only if printing is a real task. Email signatures are outside website scope unless specifically commissioned. Verify existing assets rather than recreate.
 - Maintenance note: required for actual owner handoff when useful; otherwise update existing README/AGENTS/config docs instead of making another document. Include source asset provenance, what not to change, how to update facts/photos, what is intentionally omitted, deployment/rollback and who owns maintenance. Prefer one source of truth.
 
@@ -52,6 +56,16 @@ Prefer a small number of meaningful devices, a compact palette, 1–2 main font 
 | Markup and links | Existing verify/build scripts, Nu validator, Lychee or equivalent | Integrate existing gates rather than create parallel checks. |
 | Discovery and metadata | Rich Results Test, Schema Markup Validator, OG preview tools, Search Console/GBP where authorized | Eligibility and indexing not guaranteed; distinguish verified and untested. |
 | Content | Canonical fact config, short voice note, owner verification | No tone-policing or fabricated quotes. |
+
+## Score connection and finish gate
+
+| Technique family | Primary audit axis | Evidence of success |
+|---|---|---|
+| Authentic photography, meaningful identity devices, specific voice, authored composition | Distinctiveness | Business-specific visual language is clearer; logo-swap test is harder to pass. |
+| Typography, alignment, spacing, crops, responsive layout, states, iconography | Craft | Matched captures and behavior tests show the observed defect is resolved without regressions. |
+| Clarity, trust, factual accuracy, discovery, accessibility and performance | Visitor outcomes and release gates; craft or distinctiveness only when visibly supported | Verified task completion, correct facts and appropriate technical checks; never award visual points merely for metadata or a passing test. |
+
+These are primary tendencies, not exclusive categories or guaranteed point increases. Before implementation, state which finding, axis or release gate each change serves. Reassess the same rubric with comparable evidence afterward; no fabricated precision, automatic point increase or compulsory target score. An already excellent surface may correctly remain unchanged. Done is a property of the findings, not tier coverage: stop when scoped confirmed blockers/high findings are resolved or explicitly accepted/deferred by the appropriate authority, required acceptance/release gates pass, and remaining work is logged with rationale. Mandatory gates cannot be waived silently. If further techniques would not materially improve the evidence-backed outcome, stop. Preserve distinctive strengths; revert regressions.
 
 ## Execution and handoff
 For existing sites, inspect → rank → fix in reversible slices → compare → validate → report. First useful change before building additional process. Quick targeted work can take minutes; broad new sites can take days; estimate after seeing assets, constraints, actual defects and access. Do not mandate a week or a photo shoot. A greenfield sequence (not a timetable): purpose/facts/assets → identity/type/grid/first screen → rest of page and responsive states → copy/trust/metadata → QA/release/handoff. Independent steps can run in parallel; don't redo functioning layers.
