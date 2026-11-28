@@ -16,6 +16,21 @@
       "cloud": {
         "skill_id": null
       }
+    },
+    "bespoke-design-audit": {
+      "path": "web-quality/bespoke-design-audit",
+      "aliases": [
+        "bespoke design audit",
+        "agency-quality design",
+        "template tells"
+      ],
+      "targets": [
+        "codex",
+        "claude"
+      ],
+      "cloud": {
+        "skill_id": null
+      }
     }
   }
 }
