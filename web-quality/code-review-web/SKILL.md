@@ -104,6 +104,15 @@ Will the next person (or future you) understand this in six months?
 
 ---
 
+## Test integrity: reject false-green evidence
+
+- Test the shipped behavior, not a hardcoded implementation detail alone. A token snapshot, existence check or mocked success can be useful but is not proof of contrast, usability or end-to-end success.
+- For a regression, demonstrate that a known-bad fixture fails and the corrected behavior passes when practical. Make required feature assertions non-vacuous: missing controls, empty results or skipped branches must not silently pass.
+- Separate intentional mocked/fallback states from native behavior. Do not override production fonts, styles, accessibility settings or data and then present the resulting screenshot as native visual evidence. Record browser, revision, viewport and interventions.
+- Wait for an observable readiness condition instead of arbitrary sleeps when feasible; keep timeouts bounded. Check failure, cancellation, retries, concurrent calls and state resets where relevant.
+- Do not add dependencies, abstractions, duplicated implementations, blanket lint exclusions or permanent test bypasses without an evidenced need. Prefer a small reversible fix in the existing owner layer.
+- Report source-inspected, fixture-tested, integrated, and live-verified results separately. Do not claim tests or screenshots that were not actually run or inspected. These checks are proportional to the changed risk, not a new universal release gate.
+
 ## Common bug patterns (stack-agnostic)
 
 Patterns that recur across stacks and are worth checking on every review.
