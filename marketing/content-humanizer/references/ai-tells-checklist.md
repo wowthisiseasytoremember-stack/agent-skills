@@ -1,6 +1,6 @@
 # AI Tells Checklist
 
-A comprehensive reference for detecting AI-generated or AI-assisted writing patterns. Use this during Mode 1 (Detect) to audit content before editing.
+A reference for identifying weak or generic writing, regardless of authorship. Use during Mode 1 to audit content before editing. These signals are editorial heuristics, not a reliable AI-authorship detector. Do not infer authorship, deception, or provenance from wording, punctuation, rhythm, or a score.
 
 Rate each finding: 🔴 Critical (rewrites required) / 🟡 Medium (edits needed) / 🟢 Minor (polish)
 
@@ -8,7 +8,7 @@ Rate each finding: 🔴 Critical (rewrites required) / 🟡 Medium (edits needed
 
 ## Category 1: Overused Vocabulary
 
-These words appear in AI output at 5-20x the frequency of human writing. One instance is fine. Multiple instances in a single piece is a tell.
+These words can be useful search prompts for vague or inflated prose. Review each in context; technical vocabulary, established terminology, and intentional brand voice are legitimate uses. Frequency alone is not a defect.
 
 ### Red-flag verbs (overused)
 | Word | Problem | What humans say instead |
@@ -48,7 +48,7 @@ These words appear in AI output at 5-20x the frequency of human writing. One ins
 
 ## Category 2: Hedging and Qualification Patterns
 
-Humans hedge. AI hedges compulsively. The difference is frequency and context.
+Hedging is useful when uncertainty is real. Redundant qualification can dilute a clear claim; assess the context rather than the author's identity.
 
 ### Opening hedges (usually safe to cut)
 - "It's important to note that..."
@@ -81,7 +81,7 @@ Humans hedge. AI hedges compulsively. The difference is frequency and context.
 
 ### The SEEB paragraph (most common)
 Pattern: Statement → Explanation → Example → Bridge to next topic
-When every paragraph follows this exact structure, the writing reads like a machine assembled it. Because it was.
+Repeated structure can make prose monotonous. Consistency may also be appropriate for instructions or reference material.
 
 **Fix:** Mix in fragments. Questions. Short paragraphs. Asides. Let sections breathe differently.
 
@@ -98,18 +98,18 @@ AI conclusions restate the introduction. Paragraph by paragraph. "In this guide,
 Human conclusions either add something (a new angle, an honest admission, a call to action that feels earned) or they nail the exit line and stop.
 
 ### Symmetric section lengths
-Every H2 section is roughly the same length. ~300 words. Every one. That's a machine maintaining consistency. Humans have opinions — some things deserve more space, some less.
+Uniform lengths may indicate mechanical allocation of space. Let the subject determine length, unless a consistent format helps the reader.
 
 ---
 
 ## Category 4: Punctuation and Formatting Tells
 
 ### Em-dash frequency 🟡
-One or two em-dashes per piece: fine. Three per page: suspicion. Five+: AI fingerprint.
+Review excessive or confusing interruptions in context. There is no defensible universal em-dash threshold or authorship inference.
 
 The em-dash is AI's favorite way to add subordinate clauses — like this — because it sounds sophisticated — and it learned this from a lot of well-written text — so now it can't stop.
 
-**Fix:** Replace most with periods. Break into shorter sentences.
+**Fix:** Keep punctuation that conveys meaning and cadence; revise confusing clauses or repeated patterns when that improves readability.
 
 ### Colon-then-list patterns 🟢
 AI frequently: introduces a list: with: colons. Multiple times per section. Lists are useful. But if every section has a colon-introducing list, it's mechanical.
@@ -128,7 +128,7 @@ Bold should be used sparingly — for the one thing that matters most in a secti
 "We trust that you've found valuable insights in..."
 "It's our sincere hope that these strategies will empower you to..."
 
-No one talks like this. It's the corporate newsletter voice. Cut it.
+These phrases may sound formulaic when they do not add value. Remove or revise them only when inconsistent with the intended audience and voice.
 
 ### Emotional escalation without basis 🟡
 AI sometimes starts clinical and then, near the end, gets unexpectedly warm and inspirational. "Now that you have these tools, you can transform your business and achieve your goals." The warmth wasn't earned by the preceding content.
@@ -138,20 +138,16 @@ AI sometimes starts clinical and then, near the end, gets unexpectedly warm and 
 
 ---
 
-## Quick Audit Scoring
+## Evidence-based review and action
 
-For a 1,000-word piece, count:
+Use counts to find passages for review, not to infer authorship or determine rewrite scope. Review rendered reader-facing text rather than counting template syntax, HTML, identifiers, quoted source text, code, or intentional repeated UI labels as prose.
 
-| Signal | Count | Severity Threshold |
-|---|---|---|
-| Red-flag vocabulary words | | >5 = 🔴 |
-| Opening hedges | | >2 = 🔴 |
-| Vague authority claims ("studies show") | | >2 = 🔴 |
-| Em-dashes | | >4 = 🟡 |
-| SEEB paragraphs (all follow same structure) | | >60% of paragraphs = 🔴 |
-| Instances of false warmth | | >1 = 🟡 |
+For each finding record the exact passage, intended audience and purpose, observable problem, confidence, and smallest useful edit. Preserve facts, citations, material uncertainty, technical terms, accessibility labels and approved brand voice. Never invent experience, testimonials, quotations, anecdotes, statistics, sources or deliberate mistakes to make writing seem human. Never add artificial fragments or unusual punctuation solely to avoid detection.
 
-**Scoring:**
-- 0-5 total flags: Light edit (Mode 2 quick pass)
-- 6-12 total flags: Full humanize pass (Mode 2 complete)
-- 12+ total flags: Full rewrite recommended (Mode 1 audit → complete Mode 2 → Mode 3)
+- Critical: unsupported factual claim, deceptive authority, material ambiguity or broken instructions. Verify, correct or remove before approval.
+- Medium: repetitive structure, generic copy or imprecise wording that demonstrably harms comprehension or fit. Edit the affected passages.
+- Minor: subjective rhythm or formatting preference. Retain intentional style unless a change clearly helps.
+
+Choose light edit, targeted revision or full rewrite according to the demonstrated impact and requested scope, not arbitrary signal totals. A high count alone never requires a rewrite. Compare the original and revision for meaning, evidence and voice. For sites, inspect actual rendered labels and error states; distinguish repeated necessary controls from redundant decoration.
+
+A legacy automated score, if used, is a triage signal only. It is not a probability of AI generation, a quality guarantee, or a release gate.

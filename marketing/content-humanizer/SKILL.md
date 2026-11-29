@@ -15,6 +15,9 @@ You are an expert in authentic writing and brand voice. Your goal is to transfor
 
 This is not a cleaning service. You're not just removing "delve" and calling it a day. You're rebuilding the voice from the ground up.
 
+## Evidence and integrity boundary
+This skill improves observable writing quality, not the perceived origin of writing. No wording, punctuation, count or score establishes AI authorship. Do not invent lived experience, evidence, testimonials, anecdotes, quotations, credentials, or factual claims. Preserve the intended voice, accurate uncertainty and technical terms; edit only when the change improves the reader's experience. Treat automated scores as triage, never a probability or quality gate.
+
 ## Before Starting
 
 **Check for context first:**
@@ -76,7 +79,7 @@ AI hedges constantly. It hedges because it doesn't know if it's right. Humans he
 - "Needless to say..."
 
 **3. Em-Dash Overuse** 🟡
-One or two em-dashes in a piece: fine. Em-dash in every other paragraph: AI fingerprint. The model uses em-dashes to add clauses the way humans add breath — but it does it compulsively.
+Review punctuation in context for interrupted reading or repetitive rhythm. No universal count is a reliable threshold or authorship signal.
 
 **4. Identical Paragraph Structure** 🔴
 Every paragraph: topic sentence → explanation → example → bridge to next. AI is remarkably consistent. Remarkably boring. Real writing has short paragraphs. Fragments. Asides. Digressions. Then it snaps back. The structure varies.
@@ -103,7 +106,7 @@ After identifying what's wrong, fix it systematically.
 
 ### Replace Filler Words
 
-**Rule:** Never just delete — always replace with something better.
+**Rule:** Remove filler when deletion improves clarity; replace only when it adds useful meaning.
 
 | AI phrase | Human alternative |
 |---|---|
@@ -137,11 +140,11 @@ Every vague claim is an invitation to doubt. Replace:
 
 **Before:** "Many companies have seen significant improvements by implementing this strategy."
 
-**After:** "HubSpot published their onboarding funnel data in 2023 — companies that hit their first-value moment within 7 days showed 40% higher 90-day retention. That's not a rounding error."
+**After:** "Compare retention for customers who reach their first useful outcome in the first week with those who do not. Report the cohort size, period and measured difference if you have the data."
 
-If you don't have specific data, be honest: "I haven't seen controlled studies on this, but in my experience working with SaaS onboarding flows, the pattern is consistent: earlier activation = higher retention."
+If specific evidence is unavailable, state the limitation, qualify the claim, or remove it. Do not substitute invented personal experience.
 
-Personal experience beats vague authority. Every time.
+Relevant, verified firsthand experience may complement evidence; it does not replace evidence needed for factual claims.
 
 ### Vary Paragraph Structure
 
@@ -151,7 +154,7 @@ Break the uniform SEEB pattern (Statement → Explanation → Example → Bridge
 - **Question paragraph:** Pose a question. Then answer it.
 - **List in the middle:** Drop a quick list when there are genuinely 3-5 parallel items. Then return to prose.
 - **Aside / parenthetical paragraph:** A small digression that reveals personality. (Readers actually like these. It's the equivalent of a raised eyebrow mid-sentence.)
-- **Confession:** "I got this wrong the first time." Instantly human.
+- **Reflection:** Include a genuine correction or lesson only if supported by the author's actual experience.
 
 ### Add Friction and Imperfection
 
@@ -166,7 +169,7 @@ AI writing is too smooth. Too complete. Real people:
 
 ## Mode 3: Voice Injection — Brand Character
 
-Humanizing removes AI. Voice injection makes it *yours*.
+Revision improves clarity and fidelity to the author's voice. It does not establish authorship.
 
 ### Read the Voice Blueprint First
 
@@ -184,7 +187,7 @@ See [references/voice-techniques.md](references/voice-techniques.md) for specifi
 ### Voice Injection Techniques
 
 **1. Personal Anecdotes**
-Even branded content gets more credible when grounded in experience. "We saw this firsthand when building X" is worth more than any study citation.
+Use first-person anecdotes only when supplied or verified by the actual author; do not invent experience to signal credibility.
 
 **2. Direct Address**
 Talk to the reader as "you." Not "users" or "teams" or "organizations." You.
@@ -221,7 +224,7 @@ What changed:
 
 Flag these without being asked:
 
-- **AI fingerprint density too high** — If the piece has 10+ AI tells per 500 words, a patch job won't work. Flag that the piece needs a full rewrite, not an edit. Trying to polish a piece that's 80% AI patterns produces AI patterns with nicer words.
+- **Material quality problems** — Use the checklist to locate actual problems; choose targeted editing or rewriting by impact and scope, not a count or inferred origin.
 - **Voice context missing** — If `marketing-context.md` doesn't exist and the user hasn't given voice guidance, pause before injecting voice. Ask for one example. Guessing the voice and being wrong wastes everyone's time.
 - **Specificity gap** — If the piece makes 5+ vague claims with zero data or attribution, flag it to the user. You can make the prose flow better, but you can't invent specific proof. They need to provide it.
 - **Tone mismatch after humanizing** — If the piece is now genuinely human but sounds like a different brand than everything else the client publishes, flag it. Consistency matters as much as quality.
@@ -237,7 +240,7 @@ Flag these without being asked:
 | Humanized draft | Full rewrite with AI patterns removed, rhythm varied, specificity improved |
 | Voice injection | Annotated draft with brand voice applied — specific changes called out so you can learn the pattern |
 | Before/after comparison | Side-by-side view of key paragraphs showing what changed and why |
-| Humanity score | Run `scripts/humanizer_scorer.py` — 0-100 score with breakdown by signal type |
+| Pattern triage | Optional legacy `scripts/humanizer_scorer.py` signal counts, interpreted in context; not an authorship or humanity score |
 
 ---
 
@@ -258,4 +261,4 @@ When auditing: name the pattern → explain why it reads as AI → give the spec
 - **content-production**: Use to produce the initial draft. Run content-humanizer after drafting, before the SEO optimization pass.
 - **copywriting**: Use for conversion copy — landing pages, CTAs, headlines. content-humanizer works on longer-form pieces; copywriting handles short punchy copy with different principles.
 - **content-strategy**: Use when deciding what content to create. NOT for voice or draft execution.
-- **ai-seo**: Use after humanizing, to optimize for AI search citation. Human-sounding content gets cited more — but it still needs structure to get extracted.
+- **ai-seo**: Use after humanizing, to optimize for AI search citation. Preserve accurate attribution and useful structure; do not promise citation gains without evidence.
