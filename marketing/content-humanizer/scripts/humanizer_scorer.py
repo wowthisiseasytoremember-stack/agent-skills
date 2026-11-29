@@ -7,7 +7,7 @@ import json
 import math
 from collections import Counter
 
-# ── Sample content for zero-config demo ──────────────────────────────────────
+# ── Synthetic sample content for zero-config demo ──────────────────────────────────────
 SAMPLE_HUMAN = """
 We tried to fix our churn problem the wrong way for about a year. 
 
@@ -33,9 +33,9 @@ In conclusion, the implementation of these holistic strategies will empower orga
 """
 
 
-# ── AI vocabulary signals ─────────────────────────────────────────────────────
+# ── Legacy vocabulary signals ─────────────────────────────────────────────────────
 AI_VOCABULARY = [
-    # The notorious list
+    # Context-dependent vocabulary prompts.
     "delve", "delve into", "delves", "delving",
     "landscape",
     "crucial", "vital", "pivotal",
@@ -164,7 +164,7 @@ def score_sentence_variance(text: str) -> dict:
     variance = sum((l - avg) ** 2 for l in lengths) / len(lengths)
     std_dev = math.sqrt(variance)
 
-    # Good human writing has std_dev of 8-15 for mixed content
+    # Historical weighting retained for compatibility, not a target.
     if std_dev >= 12:
         score = 20
     elif std_dev >= 8:
@@ -174,7 +174,7 @@ def score_sentence_variance(text: str) -> dict:
     elif std_dev >= 3:
         score = 5
     else:
-        score = 0  # very robotic: all sentences same length
+        score = 0
 
     return {
         "score": score,
@@ -254,15 +254,15 @@ def score_em_dashes(text: str) -> dict:
     per_100 = em_count / (word_count / 100)
 
     if per_100 < 0.5:
-        score = 10  # none or very rare: fine
+        score = 10
     elif per_100 < 1.5:
-        score = 8   # occasional: good
+        score = 8
     elif per_100 < 3:
-        score = 5   # frequent: suspicious
+        score = 5
     elif per_100 < 5:
-        score = 2   # overuse: likely AI
+        score = 2
     else:
-        score = 0   # compulsive: AI fingerprint
+        score = 0
 
     return {
         "score": score,
@@ -283,7 +283,7 @@ def score_paragraph_variety(text: str) -> dict:
     variance = sum((l - avg) ** 2 for l in lengths) / len(lengths)
     std_dev = math.sqrt(variance)
 
-    # Has any single-sentence paragraphs? (hallmark of human writing)
+    # Historical short-paragraph indicator; not an authorship signal.
     has_short = any(l <= 15 for l in lengths)
     has_long = any(l >= 80 for l in lengths)
 
