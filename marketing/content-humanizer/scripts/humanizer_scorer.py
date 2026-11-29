@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""humanizer_scorer.py — scores content 0-100 on 'humanity' by detecting AI writing patterns."""
+"""Editorial pattern triage; legacy numeric fields are retained for compatibility only."""
 
 import sys
 import re
@@ -109,16 +109,21 @@ VAGUE_AUTHORITY = [
 
 # ── Scoring functions ─────────────────────────────────────────────────────────
 
+def phrase_counts(text: str, phrases: list[str]) -> list[tuple[str, int]]:
+    """Count nonoverlapping whole phrases, preferring the longest match."""
+    terms = sorted(set(phrases), key=lambda value: (-len(value), value))
+    if not terms:
+        return []
+    pattern = re.compile(r"\b(?:" + "|".join(map(re.escape, terms)) + r")\b", re.IGNORECASE)
+    counts = Counter(match.group(0).lower() for match in pattern.finditer(text))
+    return counts.most_common()
+
+
 def score_ai_vocabulary(text: str) -> dict:
-    """Score 0-25: fewer AI words = higher score."""
-    text_lower = text.lower()
+    """Legacy weight for vocabulary matches; not a quality or origin judgment."""
     words_total = max(1, len(re.findall(r'\b\w+\b', text)))
 
-    hits = []
-    for phrase in AI_VOCABULARY:
-        count = text_lower.count(phrase)
-        if count > 0:
-            hits.append((phrase, count))
+    hits = phrase_counts(text, AI_VOCABULARY)
 
     total_hits = sum(c for _, c in hits)
     density = total_hits / (words_total / 100)  # per 100 words
@@ -147,7 +152,7 @@ def score_ai_vocabulary(text: str) -> dict:
 
 
 def score_sentence_variance(text: str) -> dict:
-    """Score 0-20: high variance = more human (robots use uniform length)."""
+    """Legacy sentence-length variation weight."""
     sentences = re.split(r'[.!?]+', text)
     sentences = [s.strip() for s in sentences if len(s.split()) >= 3]
 
@@ -182,7 +187,7 @@ def score_sentence_variance(text: str) -> dict:
 
 
 def score_passive_voice(text: str) -> dict:
-    """Score 0-20: less passive = more human."""
+    """Legacy weight for possible passive constructions."""
     sentences = re.split(r'[.!?]+', text)
     sentences = [s.strip() for s in sentences if s.strip()]
     n_sentences = max(1, len(sentences))
@@ -214,13 +219,8 @@ def score_passive_voice(text: str) -> dict:
 
 
 def score_hedging(text: str) -> dict:
-    """Score 0-15: fewer hedges = more direct = more human."""
-    text_lower = text.lower()
-    hits = []
-    for phrase in HEDGING_PHRASES:
-        count = text_lower.count(phrase)
-        if count > 0:
-            hits.append((phrase, count))
+    """Legacy weight for hedge phrases; uncertainty can be appropriate."""
+    hits = phrase_counts(text, HEDGING_PHRASES)
 
     total_hedges = sum(c for _, c in hits)
 
@@ -235,7 +235,7 @@ def score_hedging(text: str) -> dict:
     else:
         score = 0
 
-    vague_hits = sum(text_lower.count(p) for p in VAGUE_AUTHORITY)
+    vague_hits = sum(count for _, count in phrase_counts(text, VAGUE_AUTHORITY))
 
     return {
         "score": score,
@@ -247,7 +247,7 @@ def score_hedging(text: str) -> dict:
 
 
 def score_em_dashes(text: str) -> dict:
-    """Score 0-10: moderate em-dash use is fine; overuse is a tell."""
+    """Legacy dash-frequency weight; no authorship inference."""
     # Count em-dashes (—) and double-hyphen (--) used as em-dash
     em_count = text.count('—') + text.count('--')
     word_count = max(1, len(re.findall(r'\b\w+\b', text)))
@@ -273,7 +273,7 @@ def score_em_dashes(text: str) -> dict:
 
 
 def score_paragraph_variety(text: str) -> dict:
-    """Score 0-10: varied paragraph lengths = more human."""
+    """Legacy paragraph-length variation weight."""
     paragraphs = [p.strip() for p in text.split('\n\n') if p.strip() and not p.startswith('#')]
     if len(paragraphs) < 3:
         return {"score": 5, "max": 10, "note": "too few paragraphs to score"}
@@ -314,188 +314,72 @@ def score_paragraph_variety(text: str) -> dict:
 # ── Main scoring ──────────────────────────────────────────────────────────────
 
 def score_humanity(text: str) -> dict:
-    vocab = score_ai_vocabulary(text)
-    variance = score_sentence_variance(text)
-    passive = score_passive_voice(text)
-    hedging = score_hedging(text)
-    em = score_em_dashes(text)
-    paragraphs = score_paragraph_variety(text)
-
-    total = vocab["score"] + variance["score"] + passive["score"] + hedging["score"] + em["score"] + paragraphs["score"]
-
-    if total >= 85:
-        label = "Sounds human ✅"
-    elif total >= 70:
-        label = "Mostly human — light edits needed"
-    elif total >= 50:
-        label = "Mixed — AI patterns detectable"
-    elif total >= 30:
-        label = "Robotic — significant rewrite needed"
-    else:
-        label = "AI fingerprint — full rewrite required 🔴"
-
+    """Compatibility API: legacy heuristic values, not an authorship or quality assessment."""
+    sections = {
+        "ai_vocabulary": score_ai_vocabulary(text),
+        "sentence_variance": score_sentence_variance(text),
+        "passive_voice": score_passive_voice(text),
+        "hedging": score_hedging(text),
+        "em_dashes": score_em_dashes(text),
+        "paragraph_variety": score_paragraph_variety(text),
+    }
+    total = sum(section["score"] for section in sections.values())
     return {
-        "humanity_score": total,
-        "label": label,
-        "sections": {
-            "ai_vocabulary": vocab,
-            "sentence_variance": variance,
-            "passive_voice": passive,
-            "hedging": hedging,
-            "em_dashes": em,
-            "paragraph_variety": paragraphs,
-        }
+        "humanity_score": total,  # Deprecated compatibility key; do not use as a gate.
+        "label": "Editorial review signals only",
+        "score_version": "legacy-heuristic-v2",
+        "interpretation": "Not an authorship probability, quality score, or rewrite threshold.",
+        "word_count": len(re.findall(r"\b\w+\b", text)),
+        "sections": sections,
     }
 
 
 def print_report(result: dict, label: str = "") -> None:
-    total = result["humanity_score"]
-    verdict = result["label"]
-    s = result["sections"]
-
-    bar_filled = int(total / 5)
-    bar = "█" * bar_filled + "░" * (20 - bar_filled)
-
-    print()
-    print("╔══════════════════════════════════════════╗")
-    print("║       HUMANIZER SCORER — REPORT          ║")
-    print("╚══════════════════════════════════════════╝")
+    """Report observations without asserting provenance or prescribing arbitrary edits."""
+    print("EDITORIAL PATTERN REVIEW")
     if label:
-        print(f"  Input: {label}")
-    print()
-    print(f"  HUMANITY SCORE:  {total}/100")
-    print(f"  [{bar}]")
-    print(f"  Verdict: {verdict}")
-    print()
-    print("  ── Section Breakdown ──────────────────────")
-
-    sections = [
-        ("AI Vocabulary",      s["ai_vocabulary"],       25),
-        ("Sentence Variance",  s["sentence_variance"],   20),
-        ("Passive Voice",      s["passive_voice"],        20),
-        ("Hedging Phrases",    s["hedging"],              15),
-        ("Em-Dash Use",        s["em_dashes"],            10),
-        ("Paragraph Variety",  s["paragraph_variety"],   10),
-    ]
-    for name, sec, mx in sections:
-        sc = sec["score"]
-        bar2 = "█" * int(sc / mx * 10) + "░" * (10 - int(sc / mx * 10))
-        print(f"  {name:<20} {sc:>2}/{mx}  [{bar2}]")
-
-    print()
-    print("  ── Detected Issues ────────────────────────")
-
-    v = s["ai_vocabulary"]
-    if v["ai_word_hits"] > 0:
-        terms = ", ".join(v["flagged_terms"][:5])
-        print(f"  🔴 AI vocabulary: {v['ai_word_hits']} hits — [{terms}]")
-    else:
-        print("  ✅ No AI vocabulary detected")
-
-    sv = s["sentence_variance"]
-    if sv["std_dev"] < 5:
-        print(f"  🔴 Sentence rhythm robotic — std dev only {sv['std_dev']} (target: 8+)")
-    elif sv["std_dev"] < 8:
-        print(f"  🟡 Sentence variance low — {sv['std_dev']} (target: 8+)")
-    else:
-        print(f"  ✅ Sentence variance good — {sv['std_dev']}")
-
-    pv = s["passive_voice"]
-    if pv["passive_ratio"] > 0.3:
-        print(f"  🔴 Passive voice overuse — {pv['passive_pct']} of sentences")
-    elif pv["passive_ratio"] > 0.2:
-        print(f"  🟡 Passive voice elevated — {pv['passive_pct']}")
-    else:
-        print(f"  ✅ Passive voice in range — {pv['passive_pct']}")
-
-    hg = s["hedging"]
-    if hg["hedge_count"] > 2:
-        terms = ", ".join(hg["flagged_phrases"][:3])
-        print(f"  🔴 Hedging overload — {hg['hedge_count']} phrases: [{terms}]")
-    elif hg["hedge_count"] > 0:
-        print(f"  🟡 Hedging present — {hg['hedge_count']} phrase(s): {hg['flagged_phrases']}")
-    else:
-        print("  ✅ No hedging detected")
-
-    if hg["vague_authority_count"] > 0:
-        print(f"  🟡 Vague authority claims: {hg['vague_authority_count']} (e.g. 'studies show') — add citations")
-
-    em = s["em_dashes"]
-    if em["per_100_words"] > 3:
-        print(f"  🟡 Em-dash overuse — {em['em_dash_count']} in piece ({em['per_100_words']}/100 words)")
-
-    pg = s["paragraph_variety"]
-    if not pg.get("has_short_paragraphs"):
-        print("  🟡 No short paragraphs found — add some 1-2 sentence paragraphs for rhythm")
-
-    print()
-    print("  ── Priority Fixes ─────────────────────────")
-
-    if v["ai_word_hits"] > 5:
-        print("  1. Replace AI vocabulary (biggest impact)")
-    if sv["std_dev"] < 8:
-        print("  2. Vary sentence length — mix short punchy sentences with longer ones")
-    if pv["passive_ratio"] > 0.25:
-        print("  3. Flip passive sentences to active voice")
-    if hg["hedge_count"] > 2:
-        print("  4. Cut hedging phrases — state claims directly")
-    if not pg.get("has_short_paragraphs"):
-        print("  5. Add short paragraphs — even 1-sentence paragraphs help rhythm")
-
-    if total >= 85:
-        print("  ✅ No priority fixes — content reads as human")
-    print()
+        print(f"Input: {label}")
+    print(result["interpretation"])
+    print(f"Words: {result['word_count']}")
+    s = result["sections"]
+    v, sv, pv = s["ai_vocabulary"], s["sentence_variance"], s["passive_voice"]
+    hg, em, pg = s["hedging"], s["em_dashes"], s["paragraph_variety"]
+    print(f"Vocabulary matches: {v['ai_word_hits']} ({v['density_per_100_words']}/100 words)")
+    print(f"Matched terms: {', '.join(v['flagged_terms']) or 'none'}")
+    print(f"Sentence length variation: {sv.get('note', sv['std_dev'])}")
+    print(f"Possible passive constructions: {pv['passive_count']}")
+    print(f"Hedge phrase matches: {hg['hedge_count']}")
+    print(f"Authority phrase matches: {hg['vague_authority_count']}")
+    print(f"Dash-pattern matches: {em['em_dash_count']}")
+    print(f"Paragraph variation: {pg.get('note', pg.get('paragraph_std_dev'))}")
+    print("Inspect the flagged passages in context. Preserve justified uncertainty, "
+          "technical terms, intentional voice, and verified evidence.")
 
 
 def main():
     import argparse
 
-    parser = argparse.ArgumentParser(
-        description="Scores content 0-100 on 'humanity' by detecting AI writing patterns. "
-                    "Checks AI vocabulary, sentence variance, passive voice, hedging, "
-                    "em-dash overuse, and paragraph variety."
-    )
-    parser.add_argument(
-        "file", nargs="?", default=None,
-        help="Path to a text file to analyze. If omitted, runs demo comparing "
-             "human vs AI sample content."
-    )
-    parser.add_argument(
-        "--json", action="store_true",
-        help="Also output results as JSON."
-    )
+    parser = argparse.ArgumentParser(description="Surface editorial patterns for contextual review, not AI detection.")
+    parser.add_argument("file", nargs="?", default=None,
+                        help="Plain reader-facing text file. Omit for synthetic examples.")
+    parser.add_argument("--json", action="store_true", help="Also output structured signals and deprecated compatibility fields.")
     args = parser.parse_args()
 
     if args.file is None:
-        # Demo mode: compare human vs AI sample
-        print("[Demo mode — comparing human vs AI sample content]")
-        print()
-        print("═" * 50)
-        print("SAMPLE 1: Human-written content")
-        print("═" * 50)
-        r1 = score_humanity(SAMPLE_HUMAN)
-        print_report(r1, "Human sample")
-
-        print("═" * 50)
-        print("SAMPLE 2: AI-generated content")
-        print("═" * 50)
-        r2 = score_humanity(SAMPLE_AI)
-        print_report(r2, "AI sample")
-
-        print(f"  Delta: Human scored {r1['humanity_score']}, AI scored {r2['humanity_score']}")
-        print(f"  Difference: {r1['humanity_score'] - r2['humanity_score']} points")
-        print()
+        for text, label in [(SAMPLE_HUMAN, "Synthetic example A"), (SAMPLE_AI, "Synthetic example B")]:
+            result = score_humanity(text)
+            print_report(result, label)
+            if args.json:
+                print(json.dumps(result, indent=2))
     else:
         try:
-            with open(args.file, 'r', encoding='utf-8') as f:
+            with open(args.file, "r", encoding="utf-8") as f:
                 text = f.read()
-        except FileNotFoundError:
-            print(f"Error: file not found: {args.file}", file=sys.stderr)
+        except OSError as error:
+            print(f"Cannot read input: {error}", file=sys.stderr)
             sys.exit(1)
-
         result = score_humanity(text)
         print_report(result, args.file)
-
         if args.json:
             print(json.dumps(result, indent=2))
 
