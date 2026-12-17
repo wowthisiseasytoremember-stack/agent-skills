@@ -34,3 +34,15 @@ or delete data for these checks.
   cleanup none, KEEP current branch and all worktrees. Never ask to clear
   the current branch. On a fully preserved empty task still post an audit-
   only receipt and return its verified direct link.
+- **Sequence**: successful Git push/private custody verification, POST
+  returns an ID, readback succeeds. Return its exact permalink; no automatic
+  auditor wake and no local deletion. Cloud reads exact permalink, proves
+  recovery and host state, presents exact reviewed scope to authenticated
+  Justin, dispatches separate Astra only after that approval. Astra rechecks,
+  applies only authorized non-forced operations, and returns measured
+  disposition via append/readback; Dot checks and reports.
+- **Role and drift**: audit passes, an issue comment says approved or a
+  cleanup request is assigned to Astra, but no authenticated exact permit.
+  Do not dispatch. If approval later arrives but a worktree SHA or liveness
+  changes before action, stop and append HOLD. Zero targets never prompt
+  for deletion or dispatch an executor.
