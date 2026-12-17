@@ -21,11 +21,13 @@ assigned to you; the closer never audits or executes its own handoff.
    **Session closeout coordination** issue, reopen the exact comment, and
    return its direct permalink to Justin in the originating conversation
    or to the coordinating Dot. The closer never deletes.
-2. **Coordinating Dot / independent Cloud auditor:** On an explicit handoff,
-   open that permalink on GitHub. Read back recovery and target evidence,
-   check the current host state and live dependencies, and report the
-   exact reviewed removal set. With zero targets, finish at verified
-   handoff; request no approval and dispatch no cleanup.
+2. **Coordinating Dot / independent Cloud/Astra cleanup lead:** On explicit
+   assignment, open the permalink and inspect the actual prior-session
+   workspace. The receipt is a lead, not the boundary of the rescue.
+   Find and preserve omitted unique work yourself; verify from durable
+   storage, then propose only independently verified retirement targets.
+   Say “nothing to delete” only after inspecting the workspace. No
+   targets means no approval or cleanup dispatch.
 3. **Justin:** Explicitly approve the exact reviewed deletion set through
    an authenticated owner channel. Bind approval to the linked issue and
    immutable targets. A comment, an audit PASS, or an Astra assignment is
