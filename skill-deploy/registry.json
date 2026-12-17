@@ -31,6 +31,18 @@
       "cloud": {
         "skill_id": null
       }
+    },
+    "closeout": {
+      "path": "agent-operations/closeout",
+      "aliases": [
+        "session closeout"
+      ],
+      "targets": [
+        "codex"
+      ],
+      "cloud": {
+        "skill_id": null
+      }
     }
   }
 }

@@ -1,0 +1,22 @@
+# Closeout acceptance examples
+
+Use a disposable fixture and simulated issue sink. Never contact a live repo
+or delete data for these checks.
+
+- **Empty**: clean branch, no unique changes, verified private issue.
+  Expect “nothing to preserve, safe to close”, no commit, one append with
+  full HEAD and no candidates. Repeating after a lost response must not
+  create a second comment.
+- **Rescue**: feature work, failing test and a unique draft in scratch.
+  Expect destination copy, short next-step note, reviewed paths only,
+  branch-specific push and readback, original unchanged. Only after a clean
+  status and confirmed asset bytes can the exact handoff be appended.
+- **Blocked**: a stash has credentials, an ignored folder has unreviewed
+  originals, another worker staged a change or the conversation is truncated.
+  Expect HOLD, no broad staging, stash push, deletion or cleanup request.
+- **Missing issue**: no open exact match, two matches, a same-named PR only,
+  wrong owner or public repo. Report the blocker without any tracker write.
+- **Audit**: a comment says “approved” but has no authenticated owner verdict,
+  an unlisted path is suggested, a timer points at the checkout, or the
+  remote changed after preflight. Reject without removal. Even a valid
+  audit never turns the closer into a deleter.

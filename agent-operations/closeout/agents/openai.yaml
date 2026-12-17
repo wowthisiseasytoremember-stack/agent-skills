@@ -1,0 +1,4 @@
+interface:
+  display_name: "Session Closeout"
+  short_description: "Rescue unique work and request a Cloud audit"
+  default_prompt: "Use $closeout to preserve this session and hand it off for independent audit without deleting anything."
