@@ -20,3 +20,17 @@ or delete data for these checks.
   an unlisted path is suggested, a timer points at the checkout, or the
   remote changed after preflight. Reject without removal. Even a valid
   audit never turns the closer into a deleter.
+- **No receipt, no completion**: empty session with a rejected POST, a
+  success response but missing issue readback, or no direct comment URL.
+  Each is BLOCKED. Verify successful readback of the same comment on retry
+  reuses the original permalink rather than posting a duplicate.
+- **Partial rescue**: exact authorized private issue, but a unique asset
+  cannot be retrieved. Append and read back a safe HOLD receipt, link it,
+  report BLOCKED and never ask for audit or deletion. For a dry run, emit
+  only an unsent preview without tracker access.
+- **Posted but not preserved**: new local note, no pushed refs, GitHub
+  404 and no private readback, shared branch, zero session-created targets.
+  Expected: verified HOLD receipt only if authorized, preservation BLOCKED,
+  cleanup none, KEEP current branch and all worktrees. Never ask to clear
+  the current branch. On a fully preserved empty task still post an audit-
+  only receipt and return its verified direct link.
