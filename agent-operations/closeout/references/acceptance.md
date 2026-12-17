@@ -20,3 +20,11 @@ or delete data for these checks.
   an unlisted path is suggested, a timer points at the checkout, or the
   remote changed after preflight. Reject without removal. Even a valid
   audit never turns the closer into a deleter.
+- **No receipt, no completion**: empty session with a rejected POST, a
+  success response but missing issue readback, or no direct comment URL.
+  Each is BLOCKED. Verify successful readback of the same comment on retry
+  reuses the original permalink rather than posting a duplicate.
+- **Partial rescue**: exact authorized private issue, but a unique asset
+  cannot be retrieved. Append and read back a safe HOLD receipt, link it,
+  report BLOCKED and never ask for audit or deletion. For a dry run, emit
+  only an unsent preview without tracker access.
